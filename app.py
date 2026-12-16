@@ -788,7 +788,7 @@ def run_single_folder_case(
 
 inject_css()
 
-# ── HEADER ──────────────────────────────────────────────────
+# HEADER
 online = IMPORTS_OK
 status_html = (
     '<span class="hud-badge badge-online">● ONLINE</span>' if online

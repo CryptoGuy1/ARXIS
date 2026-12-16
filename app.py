@@ -14,25 +14,25 @@ import plotly.graph_objects as go
 import streamlit as st
 import torch
 
-# ══════════════════════════════════════════════════════════════
+
 # REPRODUCIBILITY
-# ══════════════════════════════════════════════════════════════
+
 SEED = int(os.environ.get("ARXIS_SEED", "42"))
 random.seed(SEED)
 np.random.seed(SEED)
 torch.manual_seed(SEED)
 
-# ══════════════════════════════════════════════════════════════
+
 # PATHS
-# ══════════════════════════════════════════════════════════════
+
 _DEFAULT_DATA_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 DEFAULT_RAW_CSV = os.environ.get("ARXIS_RAW_CSV", os.path.join(_DEFAULT_DATA_ROOT, "Gas_Sensors_Measurements.csv"))
 DEFAULT_IMAGE_DIR = os.environ.get("ARXIS_IMAGE_DIR", os.path.join(_DEFAULT_DATA_ROOT, "Thermal Camera Images"))
 DATA_DIR = Path(_DEFAULT_DATA_ROOT)
 
-# ══════════════════════════════════════════════════════════════
+
 # PAGE CONFIG (must be first Streamlit call)
-# ══════════════════════════════════════════════════════════════
+
 st.set_page_config(
     page_title="ARXIS — Industrial Gas Safety Intelligence",
     page_icon="⚡",
@@ -40,9 +40,9 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ══════════════════════════════════════════════════════════════
+
 # LOCAL IMPORTS
-# ══════════════════════════════════════════════════════════════
+
 try:
     from src.tools.anomaly_tool import AnomalyTool
     from src.tools.decision_tool import DecisionTool
@@ -57,9 +57,8 @@ except ImportError as e:
     IMPORTS_OK = False
     IMPORT_ERROR = str(e)
 
-# ══════════════════════════════════════════════════════════════
 # CONSTANTS
-# ══════════════════════════════════════════════════════════════
+
 ACTIONS = {0: "Monitor", 1: "Increase Sampling", 2: "Request Verification", 3: "Raise Alarm", 4: "Recommend ESD assessment"}
 GAS_MAP = {"NoGas": 0, "Smoke": 1, "Mixture": 2, "Perfume": 3}
 GAS_NAMES = {v: k for k, v in GAS_MAP.items()}
@@ -73,9 +72,9 @@ GAS_COLORS = {"NoGas": "#00ff9d", "Smoke": "#f97316", "Mixture": "#ff2d55", "Per
 ACTION_ICONS = {0: "👁", 1: "📡", 2: "🔍", 3: "🚨", 4: "🔴"}
 GAS_ICONS = {"NoGas": "✅", "Smoke": "💨", "Mixture": "☠️", "Perfume": "🌸"}
 
-# ══════════════════════════════════════════════════════════════
+
 # CSS
-# ══════════════════════════════════════════════════════════════
+
 def inject_css():
     st.markdown("""
     <style>
@@ -392,9 +391,9 @@ def inject_css():
     """, unsafe_allow_html=True)
 
 
-# ══════════════════════════════════════════════════════════════
+# 
 # HELPERS
-# ══════════════════════════════════════════════════════════════
+# 
 def settings_hash(*args):
     key = "|".join(str(a) for a in args)
     return hashlib.md5(key.encode()).hexdigest()[:12]
@@ -541,9 +540,9 @@ def render_critique(text, enabled):
     st.markdown(f'<div class="crit-wrapper">{content}</div>', unsafe_allow_html=True)
 
 
-# ══════════════════════════════════════════════════════════════
+
 # AGENT LOADING
-# ══════════════════════════════════════════════════════════════
+
 @st.cache_resource(show_spinner=False)
 def load_agent(dqn_path, ae_path, yolo_path, window_size, enable_explanations, enable_critique):
     decision = DecisionTool(dqn_path, device="cpu", mc_dropout_samples=5, window_size=window_size)
@@ -562,9 +561,9 @@ def load_agent(dqn_path, ae_path, yolo_path, window_size, enable_explanations, e
     return agent
 
 
-# ══════════════════════════════════════════════════════════════
+
 # CHARTS
-# ══════════════════════════════════════════════════════════════
+
 PLOT_BASE = dict(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(15,21,32,0.9)",
@@ -700,9 +699,9 @@ def state_vector_chart(state_vector, label):
     return fig
 
 
-# ══════════════════════════════════════════════════════════════
+
 # RUNNER
-# ══════════════════════════════════════════════════════════════
+
 def run_single_folder_case(
     agent, df, label_col, image_col, label, image_path, start_idx,
     window_size, use_mc_dropout, enable_explanations, enable_critique,
@@ -784,9 +783,9 @@ def run_single_folder_case(
     }
 
 
-# ══════════════════════════════════════════════════════════════
+
 # MAIN UI
-# ══════════════════════════════════════════════════════════════
+
 inject_css()
 
 # ── HEADER ──────────────────────────────────────────────────
@@ -905,9 +904,9 @@ if Path(raw_csv_path).exists():
 st.markdown('<hr class="divider">', unsafe_allow_html=True)
 
 
-# ══════════════════════════════════════════════════════════════
+
 # RUN LOGIC
-# ══════════════════════════════════════════════════════════════
+
 current_hash = settings_hash(
     dqn_model_path, ae_model_path, yolo_model_path,
     raw_csv_path, image_base_path, window_size, use_mc, show_expl, show_crit,

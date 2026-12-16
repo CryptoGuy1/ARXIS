@@ -1,6 +1,5 @@
 """
-ARXIS — Central Multimodal Agent Dashboard
-Industrial gas safety intelligence: Dueling DQN + LSTM-AE + YOLOv8 + Ollama
+ARXIS dashboard: runs the advisory pipeline on one case per gas class and shows the results.
 """
 import os
 import sys
